@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 960" width="1240" height="960" role="img" aria-labelledby="svgtitle svgdesc">
+<title id="svgtitle">Trust boundaries in a representative AWS financial workload</title>
+<desc id="svgdesc">A reference architecture showing an Application Load Balancer, an ECS service tier sharing one task role, a VPC Lattice service network, an EKS node group, a VPC endpoint reaching an S3 bucket that feeds BSA reporting, and a three-account role assumption chain. Five numbered trust boundaries mark the points where a request is authorized without the calling workload being authenticated.</desc>
+
+<defs>
+  <style>
+    .t   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1F1D1A; }
+    .h1  { font-size: 23px; font-weight: 650; }
+    .h2  { font-size: 13px; fill: #6B655C; }
+    .lbl { font-size: 13px; font-weight: 600; }
+    .sub { font-size: 11px; fill: #6B655C; }
+    .gap { font-size: 11px; fill: #A33A2A; }
+    .cap { font-size: 11.5px; fill: #4A453D; }
+    .grp { font-size: 11px; font-weight: 600; fill: #6B655C; letter-spacing: 0.06em; }
+    .bdg { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    .box { fill: #FFFFFF; stroke: #B8B0A2; stroke-width: 1.2; }
+  </style>
+  <marker id="aOK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2F5D50"/>
+  </marker>
+  <marker id="aGap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#A33A2A"/>
+  </marker>
+</defs>
+
+<rect width="1240" height="960" fill="#FCFBF9"/>
+
+<!-- header -->
+<text class="t h1" x="40" y="46">Trust boundaries in a representative AWS financial workload</text>
+<text class="t h2" x="40" y="70">Five points where a request is authorized without the calling workload being authenticated. Numbered boundaries map to docs/trust-boundary-mapping.md.</text>
+
+<!-- legend -->
+<line x1="40" y1="104" x2="78" y2="104" stroke="#2F5D50" stroke-width="2" marker-end="url(#aOK)"/>
+<text class="t sub" x="86" y="108">workload identity cryptographically verified</text>
+<line x1="352" y1="104" x2="390" y2="104" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<text class="t sub" x="398" y="108">authorized, but calling workload not authenticated</text>
+<circle cx="722" cy="104" r="10" fill="#A33A2A"/>
+<text class="t bdg" x="722" y="108.5" text-anchor="middle">n</text>
+<text class="t sub" x="740" y="108">annotated trust boundary</text>
+
+<!-- ============ VPC ============ -->
+<rect x="40" y="140" width="780" height="520" rx="10" fill="#F5F2ED" stroke="#C9C2B6" stroke-width="1.2"/>
+<text class="t grp" x="58" y="164">VPC · PAYMENTS PRODUCTION ACCOUNT</text>
+<text class="t gap" x="800" y="164" text-anchor="end">One verified hop. Everything downstream of it is authorization.</text>
+
+<!-- client -->
+<rect class="box" x="70" y="178" width="170" height="42" rx="6"/>
+<text class="t lbl" x="155" y="197" text-anchor="middle">Client</text>
+<text class="t sub" x="155" y="212" text-anchor="middle">presents X.509 certificate</text>
+
+<!-- solid: the only verified hop -->
+<line x1="155" y1="220" x2="155" y2="240" stroke="#2F5D50" stroke-width="2" marker-end="url(#aOK)"/>
+
+<!-- ALB -->
+<rect class="box" x="70" y="244" width="170" height="66" rx="6"/>
+<text class="t lbl" x="155" y="268" text-anchor="middle">Application Load Balancer</text>
+<text class="t sub" x="155" y="285" text-anchor="middle">mTLS: verify mode</text>
+<text class="t sub" x="155" y="300" text-anchor="middle">terminates here</text>
+
+<!-- TB1 -->
+<line x1="240" y1="277" x2="312" y2="277" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<circle cx="276" cy="252" r="11" fill="#A33A2A"/>
+<text class="t bdg" x="276" y="256.5" text-anchor="middle">1</text>
+<text class="t gap" x="277" y="297" text-anchor="middle">plaintext hop</text>
+
+<!-- ECS cluster group -->
+<rect x="320" y="196" width="180" height="164" rx="8" fill="none" stroke="#B8B0A2" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="t grp" x="330" y="214">ECS CLUSTER</text>
+<rect class="box" x="334" y="226" width="152" height="46" rx="5"/>
+<text class="t lbl" x="410" y="248" text-anchor="middle">service: ingest</text>
+<text class="t sub" x="410" y="263" text-anchor="middle">task role R</text>
+<rect class="box" x="334" y="284" width="152" height="46" rx="5"/>
+<text class="t lbl" x="410" y="306" text-anchor="middle">service: enrich</text>
+<text class="t sub" x="410" y="321" text-anchor="middle">task role R</text>
+<text class="t gap" x="410" y="350" text-anchor="middle">one task role, two services</text>
+
+<!-- TB2 : service -> VPC endpoint -->
+<line x1="500" y1="249" x2="562" y2="249" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<circle cx="531" cy="224" r="11" fill="#A33A2A"/>
+<text class="t bdg" x="531" y="228.5" text-anchor="middle">2</text>
+
+<!-- VPC endpoint -->
+<rect class="box" x="570" y="216" width="200" height="66" rx="6"/>
+<text class="t lbl" x="670" y="240" text-anchor="middle">VPC endpoint (S3)</text>
+<text class="t sub" x="670" y="256" text-anchor="middle">policy: Principal = role ARN</text>
+<text class="t sub" x="670" y="271" text-anchor="middle">no workload condition</text>
+
+<!-- ledger service -->
+<rect class="box" x="600" y="310" width="160" height="46" rx="5"/>
+<text class="t lbl" x="680" y="332" text-anchor="middle">service: ledger</text>
+<text class="t sub" x="680" y="347" text-anchor="middle">task role S</text>
+
+<!-- Lattice band -->
+<rect x="320" y="390" width="440" height="62" rx="8" fill="#EDE7DC" stroke="#C9C2B6" stroke-width="1.2"/>
+<text class="t lbl" x="540" y="414" text-anchor="middle">VPC Lattice service network</text>
+<text class="t sub" x="540" y="431" text-anchor="middle">auth policy AWS_IAM, SigV4 signature verifies an IAM principal</text>
+<text class="t gap" x="540" y="446" text-anchor="middle">anonymous principals permitted by configuration</text>
+
+<!-- arrows into/out of lattice -->
+<line x1="410" y1="358" x2="410" y2="382" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<line x1="680" y1="382" x2="680" y2="360" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<circle cx="540" cy="376" r="11" fill="#A33A2A"/>
+<text class="t bdg" x="540" y="380.5" text-anchor="middle">4</text>
+
+<!-- EKS group -->
+<rect x="70" y="476" width="440" height="160" rx="8" fill="none" stroke="#B8B0A2" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="t grp" x="80" y="494">EKS NODE GROUP · DEFAULT CONFIGURATION</text>
+<rect class="box" x="90" y="506" width="150" height="52" rx="5"/>
+<text class="t lbl" x="165" y="528" text-anchor="middle">pod: screening</text>
+<text class="t sub" x="165" y="544" text-anchor="middle">compromised via SSRF</text>
+<rect class="box" x="320" y="506" width="170" height="52" rx="5"/>
+<text class="t lbl" x="405" y="528" text-anchor="middle">IMDS</text>
+<text class="t sub" x="405" y="544" text-anchor="middle">169.254.169.254</text>
+<line x1="240" y1="532" x2="312" y2="532" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<circle cx="276" cy="507" r="11" fill="#A33A2A"/>
+<text class="t bdg" x="276" y="511.5" text-anchor="middle">5</text>
+<text class="t gap" x="90" y="583">Node role credentials returned to any process in the pod. The pod authenticated as nothing</text>
+<text class="t gap" x="90" y="600">and was authorized by nothing. It inherited a role because of where it was running.</text>
+<text class="t sub" x="90" y="622">Reachable unless IMDSv2 is required at hop limit 1 and a NetworkPolicy blocks the endpoint.</text>
+
+<!-- ============ outside VPC ============ -->
+<rect x="850" y="140" width="350" height="520" rx="10" fill="#FCFBF9" stroke="#C9C2B6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text class="t grp" x="868" y="164">OUTSIDE THE VPC BOUNDARY</text>
+
+<line x1="770" y1="249" x2="872" y2="249" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+
+<rect class="box" x="880" y="216" width="290" height="66" rx="6"/>
+<text class="t lbl" x="1025" y="242" text-anchor="middle">Amazon S3: transaction-records</text>
+<text class="t sub" x="1025" y="260" text-anchor="middle">system of record for cleared payments</text>
+
+<line x1="1025" y1="282" x2="1025" y2="330" stroke="#6B655C" stroke-width="1.6" marker-end="url(#aOK)" opacity="0.55"/>
+
+<rect class="box" x="880" y="336" width="290" height="66" rx="6"/>
+<text class="t lbl" x="1025" y="362" text-anchor="middle">BSA reporting pipeline</text>
+<text class="t sub" x="1025" y="380" text-anchor="middle">SAR and CTR generation</text>
+
+<line x1="1025" y1="402" x2="1025" y2="440" stroke="#6B655C" stroke-width="1.6" marker-end="url(#aOK)" opacity="0.55"/>
+
+<rect class="box" x="880" y="446" width="290" height="66" rx="6"/>
+<text class="t lbl" x="1025" y="472" text-anchor="middle">Sanctions screening</text>
+<text class="t sub" x="1025" y="490" text-anchor="middle">OFAC list matching</text>
+
+<text class="t cap" x="880" y="546">The integrity of these two systems is the</text>
+<text class="t cap" x="880" y="564">supervisory interest. Both are downstream</text>
+<text class="t cap" x="880" y="582">of a data store reachable through boundary 2.</text>
+
+<!-- ============ cross account ============ -->
+<rect x="40" y="690" width="1160" height="212" rx="10" fill="#F5F2ED" stroke="#C9C2B6" stroke-width="1.2"/>
+<text class="t grp" x="58" y="714">CROSS-ACCOUNT ROLE ASSUMPTION CHAIN</text>
+
+<rect class="box" x="70" y="736" width="260" height="70" rx="6"/>
+<text class="t lbl" x="200" y="762" text-anchor="middle">Account A · 111111111111</text>
+<text class="t sub" x="200" y="780" text-anchor="middle">role: IngestExecution</text>
+<text class="t sub" x="200" y="795" text-anchor="middle">payments production</text>
+
+<line x1="330" y1="771" x2="472" y2="771" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<text class="t sub" x="401" y="762" text-anchor="middle">sts:AssumeRole</text>
+
+<rect class="box" x="480" y="736" width="260" height="70" rx="6"/>
+<text class="t lbl" x="610" y="762" text-anchor="middle">Account B · 222222222222</text>
+<text class="t sub" x="610" y="780" text-anchor="middle">role: SharedServicesAccess</text>
+<text class="t sub" x="610" y="795" text-anchor="middle">shared tooling</text>
+
+<line x1="740" y1="771" x2="882" y2="771" stroke="#A33A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aGap)"/>
+<text class="t sub" x="811" y="762" text-anchor="middle">sts:AssumeRole</text>
+
+<rect class="box" x="890" y="736" width="260" height="70" rx="6"/>
+<text class="t lbl" x="1020" y="762" text-anchor="middle">Account C · 333333333333</text>
+<text class="t sub" x="1020" y="780" text-anchor="middle">role: DataPlatformReader</text>
+<text class="t sub" x="1020" y="795" text-anchor="middle">analytics estate</text>
+
+<circle cx="610" cy="722" r="11" fill="#A33A2A"/>
+<text class="t bdg" x="610" y="726.5" text-anchor="middle">3</text>
+
+<text class="t cap" x="70" y="838">Every edge is individually auditable in CloudTrail and individually defensible on review.</text>
+<text class="t cap" x="70" y="858">The two-hop path from A to C appears in no single account's policies. IAM Access Analyzer evaluates edges inside a declared zone of trust,</text>
+<text class="t cap" x="70" y="878">Region by Region, not transitive paths across zones, so a chain in which each hop is internally trusted produces no finding at all.</text>
+
+<!-- footer -->
+<text class="t sub" x="40" y="932">Boundaries assessed against NIST SP 800-207A identity-based segmentation requirements ID-SEG-REC-1 through ID-SEG-REC-5. Full mapping in docs/trust-boundary-mapping.md.</text>
+</svg>

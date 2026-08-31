@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you reference this diagram or the boundary mapping, please cite it as below."
+title: "aws-trust-boundaries: annotated trust boundaries in a representative AWS financial workload"
+abstract: >-
+  A reference architecture diagram annotating five points in a representative AWS
+  financial services workload where a request is authorized without the calling
+  workload being authenticated, with each boundary mapped to the NIST SP 800-207A
+  identity-based segmentation requirement it leaves unmet, to the relevant FFIEC
+  and CISA framing, and to a proposed examination question.
+type: dataset
+authors:
+  - family-names: Zahranychnyi
+    given-names: Serhii
+    orcid: "https://orcid.org/0009-0001-1867-0323"
+    affiliation: "Independent (personal capacity)"
+date-released: 2026-08-30
+version: "1.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/zagran/aws-trust-boundaries"
+keywords:
+  - zero trust architecture
+  - workload identity
+  - cloud security
+  - NIST SP 800-207A
+  - AWS
+  - financial services supervision
+references:
+  - type: report
+    title: "A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Location Environments"
+    authors:
+      - name: "National Institute of Standards and Technology"
+    number: "NIST SP 800-207A"
+    year: 2023
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf"
+  - type: report
+    title: "Zero Trust Architecture"
+    authors:
+      - name: "National Institute of Standards and Technology"
+    number: "NIST SP 800-207"
+    year: 2020
+    url: "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
